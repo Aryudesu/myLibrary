@@ -42,3 +42,7 @@ AtCoderの問題（練習問題含む）で触った内容に触れてたり，�
 
 数学関連
 [readme/math_readme.md](readme/math_readme.md)を参照
+
+### string
+
+- [Manacher](string/manacher.py)：文字列・数列の回文判定。前処理 O(N)、半開区間の判定 O(1)。奇数・偶数回文半径、最長回文区間、回文連続区間の個数に対応。
