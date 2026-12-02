@@ -81,3 +81,7 @@ print(TSPBitDP(dist).solve(start_cost, start_cost))
 `ModuloSelectionDP(m, mod=998244353)`：選択した整数の総和の剰余別の通り数。
 `step([a,-b])`、`get(x)`。重複・負数可。mod=None は厳密整数。
 候補数 L の遷移 O(m*(L+1))、2候補専用の高速経路あり。
+
+## subSequence/countDistinctSubsequences.py
+
+`countDistinctSubsequences(A, D, mod=998244353)`：要素ごとの最小間隔を満たす相異なる空でない部分列の種類数。`0 <= A[i] < len(D)`、`D[c] >= 1`。次に選ぶ要素 c の間隔が D[c] 以上、初回は制約なし。mod=None で厳密整数。固定精度の剰余演算時、時間・空間 O(N+K)。D をすべて1にすれば通常の相異なる部分列を数える。
