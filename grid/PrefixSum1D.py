@@ -15,18 +15,27 @@ class PrefixSum:
     
     def __getitem__(self, key):
         if isinstance(key, slice):
-            l = 0 if key.start is None else key.start
-            r = len(self.pref)-1 if key.stop is None else key.stop
-            return self.pref[r] - self.pref[l]
+            if key.step not in (None, 1):
+                raise ValueError('slice step must be 1')
+            l, r, _ = key.indices(len(self.pref)-1)
+            return self.pref[r] - self.pref[l] if l < r else 0
         return self.pref[key]
 
+    def windowSums(self,k):
+        """長さkの区間和を列挙。"""
+        n=len(self.pref)-1
+        if not 1<=k<=n: raise ValueError("invalid window size")
+        for l in range(n-k+1):
+            yield self.sum(l,l+k)
 
-# === AWC0072 E
-N, M = map(int, input().split())
-S = list(map(int, input().split()))
-P = list(map(int, input().split()))
-data = [s < p for s, p in zip(S, P)]
-ps = PrefixSum(data)
-for _ in range(M):
-    l, r = map(int, input().split())
-    print("No" if ps[l-1:r-1] else "Yes")
+
+if __name__ == "__main__":
+    # === AWC0072 E
+    N, M = map(int, input().split())
+    S = list(map(int, input().split()))
+    P = list(map(int, input().split()))
+    data = [s < p for s, p in zip(S, P)]
+    ps = PrefixSum(data)
+    for _ in range(M):
+        l, r = map(int, input().split())
+        print("No" if ps[l-1:r-1] else "Yes")
