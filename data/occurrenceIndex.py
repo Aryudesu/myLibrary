@@ -72,3 +72,6 @@ class OccurrenceIndex:
             nxt = ids[i + k] if i + k < e else r
             result += (ids[i] - prev) * (nxt - ids[i + k - 1])
         return result
+
+# RangeFrequency は既存実装を共有する。
+RangeFrequency = OccurrenceIndex

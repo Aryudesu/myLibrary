@@ -64,19 +64,26 @@ class PrefixSum2D:
         obj.build()
         return obj
 
-N, M, K = map(int, input().split())
-psd = PrefixSum2D(N+1, M+1)
-for n in range(N):
-    S = input()
-    for m in range(M):
-        psd.add(n, m, int(S[m]))
-psd.build()
-result = -1
-for h1 in range(N):
-    for w1 in range(M):
-        for h2 in range(h1, N):
-            for w2 in range(w1, M):
-                if (h2 - h1 + 1) * (w2 - w1 + 1) == K:
-                    result = max(result, psd.sum(h1, w1, h2, w2))
-print(result)
+    def frameSum(self,u,l,d,r):
+        """閉区間の外周和。角は一度だけ数える。"""
+        outer=self.sum(u,l,d,r)
+        if d-u<=1 or r-l<=1: return outer
+        return outer-self.sum(u+1,l+1,d-1,r-1)
 
+
+if __name__ == "__main__":
+    N, M, K = map(int, input().split())
+    psd = PrefixSum2D(N+1, M+1)
+    for n in range(N):
+        S = input()
+        for m in range(M):
+            psd.add(n, m, int(S[m]))
+    psd.build()
+    result = -1
+    for h1 in range(N):
+        for w1 in range(M):
+            for h2 in range(h1, N):
+                for w2 in range(w1, M):
+                    if (h2 - h1 + 1) * (w2 - w1 + 1) == K:
+                        result = max(result, psd.sum(h1, w1, h2, w2))
+    print(result)

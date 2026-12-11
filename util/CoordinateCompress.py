@@ -1,3 +1,5 @@
+from bisect import bisect_left, bisect_right
+
 class CoordinateCompress:
     """座標圧縮用クラス"""
     def __init__(self):
@@ -5,7 +7,7 @@ class CoordinateCompress:
         self.id = None
         self.inv = None
     
-    def add(self, x)-> bool:
+    def add(self, x)-> None:
         """座標圧縮にデータを追加します"""
         self.vals.append(x)
 
@@ -16,9 +18,7 @@ class CoordinateCompress:
 
     def getId(self, data)-> int:
         """座標圧縮後のIDを取得します"""
-        if data in self.id:
-            return self.id[data]
-        raise Exception()
+        return self.id[data]
     
     def getVal(self, id: int):
         """座標圧縮IDに対応するデータを取得します"""
@@ -27,3 +27,11 @@ class CoordinateCompress:
 
     def __len__(self):
         return len(self.inv)
+
+    def lowerBound(self,x):
+        """x以上の最初のID。なければlen(self)。"""
+        return bisect_left(self.inv,x)
+
+    def upperBound(self,x):
+        """xより大きい最初のID。なければlen(self)。"""
+        return bisect_right(self.inv,x)
