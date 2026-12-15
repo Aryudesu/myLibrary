@@ -55,90 +55,146 @@ class Matrix:
             for i in range(self.H)
         ])
 
+    @staticmethod
+    def _from_owned(data):
+        """内部で生成した配列の所有権を受け取る。"""
+        obj = Matrix.__new__(Matrix)
+        obj.data = data
+        obj.H = len(data)
+        obj.W = len(data[0])
+        return obj
+
     def __matmul__(self, other: "Matrix") -> "Matrix":
-        """通常の行列積: A @ B"""
         assert self.W == other.H
-        res = [[0] * other.W for _ in range(self.H)]
-        other_t = list(zip(*other.data))  # 列アクセス高速化
-        for i in range(self.H):
-            row = self.data[i]
-            for j in range(other.W):
-                col = other_t[j]
+        cols = list(zip(*other.data))
+        w = self.W
+        res = []
+        for row in self.data:
+            out = []
+            for col in cols:
                 s = 0
-                for k in range(self.W):
+                for k in range(w):
                     s += row[k] * col[k]
-                res[i][j] = s
-        return Matrix(res)
+                out.append(s)
+            res.append(out)
+        return Matrix._from_owned(res)
 
     def matmulMod(self, other: "Matrix", mod: int) -> "Matrix":
-        assert self.W == other.H
-        res = [[0] * other.W for _ in range(self.H)]
-        other_t = list(zip(*other.data))
-        for i in range(self.H):
-            row = self.data[i]
-            for j in range(other.W):
-                col = other_t[j]
+        assert self.W == other.H and mod > 0
+        cols = list(zip(*other.data))
+        w = self.W
+        res = []
+        for row in self.data:
+            out = []
+            for col in cols:
                 s = 0
-                for k in range(self.W):
+                for k in range(w):
                     s += row[k] * col[k]
-                res[i][j] = s % mod
-        return Matrix(res)
+                out.append(s % mod)
+            res.append(out)
+        return Matrix._from_owned(res)
 
     def __pow__(self, n: int) -> "Matrix":
-        assert self.H == self.W
-        assert n >= 0
-        res = Matrix.identity(self.H)
-        base = self.copy()
+        assert self.H == self.W and n >= 0
+        if n == 0:
+            return Matrix.identity(self.H)
+        res = None
+        base = self
         while n:
             if n & 1:
-                res = res @ base
-            base = base @ base
+                res = base if res is None else res @ base
             n >>= 1
-        return res
+            if n:
+                base = base @ base
+        return res.copy() if res is self else res
 
     def modPow(self, n: int, mod: int) -> "Matrix":
-        assert self.H == self.W
-        assert n >= 0
-        res = Matrix.identity(self.H)
-        base = Matrix([[x % mod for x in row] for row in self.data])
+        assert self.H == self.W and n >= 0 and mod > 0
+        if n == 0:
+            return Matrix._from_owned([
+                [int(i == j) % mod for j in range(self.W)]
+                for i in range(self.H)
+            ])
+        res = None
+        base = Matrix._from_owned([[x % mod for x in row] for row in self.data])
         while n:
             if n & 1:
-                res = res.matmulMod(base, mod)
-            base = base.matmulMod(base, mod)
+                res = base if res is None else res.matmulMod(base, mod)
             n >>= 1
+            if n:
+                base = base.matmulMod(base, mod)
         return res
 
-    def det(self) -> int:
-        """実数/整数想定の簡易版。O(N^3)"""
+    def det(self):
+        """整数行列は Bareiss 法で厳密計算。その他は通常の消去法。"""
         assert self.H == self.W
         a = [row[:] for row in self.data]
         n = self.H
-        det = 1
-        for i in range(n):
-            pivot = i
-            while pivot < n and a[pivot][i] == 0:
-                pivot += 1
-            if pivot == n:
-                return 0
-            if pivot != i:
-                a[i], a[pivot] = a[pivot], a[i]
-                det *= -1
-            det *= a[i][i]
-            pivot_val = a[i][i]
-            for j in range(i + 1, n):
-                if a[j][i] == 0:
-                    continue
-                factor = a[j][i] / pivot_val
-                for k in range(i, n):
-                    a[j][k] -= a[i][k] * factor
-        return det
+        if all(isinstance(x, int) for row in a for x in row):
+            sign = prev = 1
+            for i in range(n - 1):
+                p = next((j for j in range(i, n) if a[j][i]), None)
+                if p is None:
+                    return 0
+                if p != i:
+                    a[i], a[p] = a[p], a[i]
+                    sign = -sign
+                v = a[i][i]
+                for j in range(i + 1, n):
+                    for k in range(i + 1, n):
+                        a[j][k] = (v * a[j][k] - a[j][i] * a[i][k]) // prev
+                    a[j][i] = 0
+                prev = v
+            return sign * a[-1][-1]
 
-# ABC357D
-S = input()
-L = len(S)
-N = int(S)
-MOD = 998244353
-data = [[10**L, N], [0, 1]]
-lg = Matrix(data)
-lg2 = lg.modPow(N, MOD)
-print(lg2.data[0][1])
+        result = 1
+        for i in range(n):
+            p = max(range(i, n), key=lambda j: abs(a[j][i]))
+            if a[p][i] == 0:
+                return 0
+            if p != i:
+                a[i], a[p] = a[p], a[i]
+                result = -result
+            v = a[i][i]
+            result *= v
+            for j in range(i + 1, n):
+                f = a[j][i] / v
+                for k in range(i + 1, n):
+                    a[j][k] -= a[i][k] * f
+                a[j][i] = 0
+        return result
+
+    def detMod(self, mod: int) -> int:
+        """素数 mod 上の行列式。mod の素数性は呼び出し側で保証。"""
+        assert self.H == self.W and mod > 1
+        a = [[x % mod for x in row] for row in self.data]
+        n = self.H
+        result = 1
+        for i in range(n):
+            p = next((j for j in range(i, n) if a[j][i]), None)
+            if p is None:
+                return 0
+            if p != i:
+                a[i], a[p] = a[p], a[i]
+                result = -result
+            v = a[i][i]
+            result = result * v % mod
+            inv = pow(v, -1, mod)
+            for j in range(i + 1, n):
+                f = a[j][i] * inv % mod
+                for k in range(i + 1, n):
+                    a[j][k] = (a[j][k] - f * a[i][k]) % mod
+                a[j][i] = 0
+        return result % mod
+
+
+if __name__ == "__main__":
+    # 元の使用例（標準入力は直接実行時のみ）
+    S = input()
+    L = len(S)
+    N = int(S)
+    MOD = 998244353
+    data = [[10**L, N], [0, 1]]
+    lg = Matrix(data)
+    lg2 = lg.modPow(N, MOD)
+    print(lg2.data[0][1])

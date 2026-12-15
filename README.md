@@ -50,3 +50,4 @@ AtCoderの問題（練習問題含む）で触った内容に触れてたり，�
 ### 精進で追加した汎用ライブラリ
 
 - [4日分の追加・改修一覧](readme/awc0216_0219_utilities.md)
+- [AWC0222 追加・改修一覧](readme/awc0222_utilities.md)
