@@ -95,3 +95,22 @@ class LineUtil:
         y = Fraction(c1 * a2 - c2 * a1, det)
 
         return x, y
+
+
+    @staticmethod
+    def distance_squared_to_point(line: Line, p: Point) -> tuple[int, int]:
+        """点と直線の距離の二乗を (分子, 分母) で返す（約分なし）。"""
+        a, b, _ = line
+        den = a*a + b*b
+        if den == 0:
+            raise ValueError("a と b を同時に 0 にはできません")
+        return LineUtil.evaluate(line, p)**2, den
+
+    @staticmethod
+    def compare_distance(line: Line, p: Point, radius: int) -> int:
+        """距離と非負整数 radius を厳密比較し、短い/等しい/長いを -1/0/1 で返す。"""
+        if radius < 0:
+            raise ValueError("radius must be non-negative")
+        num, den = LineUtil.distance_squared_to_point(line, p)
+        diff = num - radius*radius*den
+        return (diff > 0) - (diff < 0)
