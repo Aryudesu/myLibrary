@@ -51,3 +51,34 @@ osa_k法
 
 `add`・`can_make` などは O(bit_width)、全列挙は O(2^rank)。
 `count_ways` は線形従属な元の要素数も含めて数える。
+
+## floorSum / floorSumConstN
+
+- [floor_sum](../math/floorSum.py): `sum_{i=0}^{n-1} floor((a*i+b)/m)`（整数パラメータ）。
+- [sum_floor_linear_denominator](../math/floorSumConstN.py): `sum_{i=l}^r floor(A/(b*i+c))`（分母が等差数列）。
+
+## floorSqrtSum
+
+[math/floorSqrtSum.py](../math/floorSqrtSum.py)
+
+平方根・二次無理数の床関数和。Python の整数演算のみで厳密に計算する。
+外部パッケージ不要。競プロ用にこのファイル単体でコピーして使える。
+
+- `floorSqrtSum(n, a)`: `sum_{i=1}^n floor(i*sqrt(a))`。n, a >= 0。
+- `floorSqrtRangeSum(l, r, a)`: `sum_{i=l}^r floor(i*sqrt(a))`。閉区間、0 <= l <= r, a >= 0。
+- `floorQuadraticSurdSum(n, a, b=0, c=1)`: `sum_{i=1}^n floor(i*(sqrt(a)+b)/c)`。n, a >= 0、b は任意の整数、c > 0。
+- いずれも戻り値は mod を取る前の厳密な整数。n=0、a=0、平方数、負の傾きにも対応。
+- 逆数を取る相反公式で n を縮め、O(log(n+1)) 回の整数演算、補助領域 O(1) 個の整数（任意精度整数のビット演算コストは別途必要）。区間版は O(log(r+1))。
+
+```python
+assert floorSqrtSum(3, 2) == 7          # 1 + 2 + 4
+assert floorSqrtSum(10, 9) == 165
+assert floorSqrtRangeSum(2, 3, 2) == 6
+assert floorQuadraticSurdSum(3, 2, 1, 2) == 6
+```
+
+`floorSqrtSum(n, a) % 998244353` など必要に応じて剰余を取る。
+
+参考: [二次無理数の床関数和の相反公式（AtCoder 公式解説）](https://atcoder.jp/contests/abc488/editorial/30018)
+
+テスト: `python -m unittest discover -s tests -p test_floor_sqrt_sum.py`
