@@ -64,10 +64,10 @@ osa_k法
 平方根・二次無理数の床関数和。Python の整数演算のみで厳密に計算する。
 外部パッケージ不要。競プロ用にこのファイル単体でコピーして使える。
 
-- `floorSqrtSum(n, a)`: `sum_{i=1}^n floor(i*sqrt(a))`。n, a >= 0。
-- `floorSqrtRangeSum(l, r, a)`: `sum_{i=l}^r floor(i*sqrt(a))`。閉区間、0 <= l <= r, a >= 0。
-- `floorQuadraticSurdSum(n, a, b=0, c=1)`: `sum_{i=1}^n floor(i*(sqrt(a)+b)/c)`。n, a >= 0、b は任意の整数、c > 0。
-- いずれも戻り値は mod を取る前の厳密な整数。n=0、a=0、平方数、負の傾きにも対応。
+- `floorSqrtSum(n, a, mod=None)`: `sum_{i=1}^n floor(i*sqrt(a))`。n, a >= 0。
+- `floorSqrtRangeSum(l, r, a, mod=None)`: `sum_{i=l}^r floor(i*sqrt(a))`。閉区間、0 <= l <= r, a >= 0。
+- `floorQuadraticSurdSum(n, a, b=0, c=1, mod=None)`: `sum_{i=1}^n floor(i*(sqrt(a)+b)/c)`。n, a >= 0、b は任意の整数、c > 0。
+- `mod=None`（既定値）なら厳密な整数値。正整数 `mod` を指定すると計算途中でも剰余を取り、`0 <= 戻り値 < mod` に正規化する。素数・合成数・1 いずれも指定できる。不正な mod は ValueError。n=0、a=0、平方数、負の傾きにも対応。
 - 逆数を取る相反公式で n を縮め、O(log(n+1)) 回の整数演算、補助領域 O(1) 個の整数（任意精度整数のビット演算コストは別途必要）。区間版は O(log(r+1))。
 
 ```python
@@ -77,7 +77,12 @@ assert floorSqrtRangeSum(2, 3, 2) == 6
 assert floorQuadraticSurdSum(3, 2, 1, 2) == 6
 ```
 
-`floorSqrtSum(n, a) % 998244353` など必要に応じて剰余を取る。
+```python
+assert floorSqrtSum(3, 2, mod=5) == 2
+assert floorSqrtRangeSum(2, 3, 2, mod=5) == 1
+assert floorQuadraticSurdSum(3, 2, 1, 2, mod=5) == 1
+assert floorSqrtSum(98451415, 98024157, mod=998244353) == 491362497
+```
 
 参考: [二次無理数の床関数和の相反公式（AtCoder 公式解説）](https://atcoder.jp/contests/abc488/editorial/30018)
 
