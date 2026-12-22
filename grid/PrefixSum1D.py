@@ -21,6 +21,18 @@ class PrefixSum:
             return self.pref[r] - self.pref[l] if l < r else 0
         return self.pref[key]
 
+    def minPrefix(self, includeEmpty=True):
+        """累積和の最小値。初期値0を含む（省略可）。O(N)。"""
+        if includeEmpty:
+            return min(self.pref)
+        return min(self.pref[i] for i in range(1, len(self.pref)))
+
+    def maxPrefix(self, includeEmpty=True):
+        """累積和の最大値。初期値0を含む（省略可）。O(N)。"""
+        if includeEmpty:
+            return max(self.pref)
+        return max(self.pref[i] for i in range(1, len(self.pref)))
+
     def windowSums(self,k):
         """長さkの区間和を列挙。"""
         n=len(self.pref)-1

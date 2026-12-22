@@ -125,3 +125,15 @@ Trieクラスの作成を行います．
 - `countExactK(l, r, x, k)`: 区間内で x をちょうど k 個含む非空部分区間数（k=0 対応）
 
 構築・空間 O(N)、位置一覧取得 O(1) 平均、二分探索 O(log N)、countExactK O(log N + f)（f は区間内の出現回数）。
+
+## splitFrequency.py
+
+[SplitFrequency](../data/splitFrequency.py)：境界の左右の度数を管理。1要素移動・度数取得は平均 O(1)。
+
+## lruCache.py
+
+[LRUCache](../datastruct/lruCache.py)：容量制限付きの最終使用順管理。各操作平均 O(1)。
+
+## PrefixSum1D.py
+
+[PrefixSum](../grid/PrefixSum1D.py)：半開区間の累積和。minPrefix/maxPrefix で接頭辞和の極値も取得できる。

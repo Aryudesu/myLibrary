@@ -125,3 +125,7 @@ Functional Graph とは用途が異なるため別クラスとして管理する
 `TreeKDominatingSet(graph, A, k=2).solve(root=0)`：
 非選択頂点の隣接頂点のうち少なくとも k 個が選択される条件で、選択費用の総和を最小化。
 k は頂点別配列でも可。非再帰、固定 k で O(N)、一般には O(N log(min(K,N)+2))。
+
+## graph/treeComponentPartition
+
+[TreeComponentPartition](../graph/treeComponentPartition.py)：木の辺切断により全連結成分の頂点重みを指定和にする通り数。非再帰、固定目標和で O(N)。
