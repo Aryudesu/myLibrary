@@ -38,6 +38,11 @@ AtCoderの問題（練習問題含む）で触った内容に触れてたり，�
 グラフ関連について
 [readme/graph_readme.md](readme/graph_readme.md)を参照
 
+### grid
+
+グリッド、疎な座標、累積和、いもす法、縦横線分・矩形の塗りつぶし、矩形内点数について
+[readme/grid_readme.md](readme/grid_readme.md)を参照
+
 ### math
 
 数学関連
