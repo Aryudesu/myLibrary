@@ -60,3 +60,5 @@ AtCoderの問題（練習問題含む）で触った内容に触れてたり，�
 
 - [2026-12-18 追加・改修ライブラリ](readme/awc0225_utilities.md)
 - [2026-12-21〜22 追加・改修ライブラリ](readme/awc0226_0227_utilities.md)
+
+- [2026-12-24〜25 追加・改修ライブラリ](readme/awc0229_0230_utilities.md)

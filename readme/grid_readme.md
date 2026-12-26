@@ -126,3 +126,8 @@ python -m unittest discover -s tests -p test_grid_sparse_utilities.py
 ```
 
 固定シードで愚直な集合・辞書と比較し、重複・隣接・端点・空集合・負座標・巨大座標も検証する。
+
+## DynamicSparseImos
+
+[DynamicSparseImos](../grid/sparseImos.py)：問い合わせ座標をあらかじめ登録し、座標圧縮 + BIT で半開区間・閉区間への加減算と一点取得を O(log N) で行う。
+静的 SparseImos の API はそのまま。 [詳しい使い方](awc0229_0230_utilities.md)

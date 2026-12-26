@@ -87,3 +87,13 @@ assert floorSqrtSum(98451415, 98024157, mod=998244353) == 491362497
 参考: [二次無理数の床関数和の相反公式（AtCoder 公式解説）](https://atcoder.jp/contests/abc488/editorial/30018)
 
 テスト: `python -m unittest discover -s tests -p test_floor_sqrt_sum.py`
+
+## mod/binomialConfficient.py
+
+[BinomialCoefficient / binomialLarge / starsAndBars](../math/mod/binomialConfficient.py)：既存の階乗表に加え、巨大 n・小さい k の二項係数、重複組合せ、下限付き整数解の計数。素数 mod、n >= mod 対応（min(k,n-k) < mod）。厳密整数版も可。
+
+## geometry/intervalPairCounter.py
+
+[IntervalPairCounter](../math/geometry/intervalPairCounter.py)：数直線上の区間の交差・包含・片端のみ含むペア数、同一直線上の円周交差。端点一致・同一区間・接円に対応、各 O(N log N)。
+
+[詳しい使い方](awc0229_0230_utilities.md)

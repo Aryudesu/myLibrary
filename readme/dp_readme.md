@@ -89,3 +89,13 @@ print(TSPBitDP(dist).solve(start_cost, start_cost))
 ## nonCrossingMatching.py
 
 [NonCrossingMatching](../dp/nonCrossingMatching.py)：円周順の非交差完全マッチングの最小・最大費用、個数、復元。接続禁止・負費用対応。O(N^3)。
+
+## intervalEndDP.py
+
+[IntervalEndDP](../dp/intervalEndDP.py)：両端取り出し・区間拡張、隣接選択の費用最適化、切り替え最小化。O(N^2) 時間、O(N) 空間。非対称・負費用、復元不要の高速経路も対応。
+
+## alternatingThresholdSubsequence.py
+
+[AlternatingThresholdSubsequence](../dp/alternatingThresholdSubsequence.py)：上り下りを交互に選ぶ段差制約付き部分列。存在判定 O(N)、倍率最大化は二分探索、添字列復元も可。
+
+[詳しい使い方](awc0229_0230_utilities.md)
